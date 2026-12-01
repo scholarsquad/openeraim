@@ -4,6 +4,7 @@
 # Installed packages and build output
 node_modules/
 /app/dist/
+/_site/
 
 # Python
 __pycache__/
