@@ -1,7 +1,6 @@
-// The game asks for browser (HTML) fullscreen whenever a map starts, and Chromium
-// always leaves that mode on Esc. Turn those requests into window fullscreen
-// instead, which only F11 toggles, so Esc can be used in-game without dropping
-// out of fullscreen.
+// Keep the window at its current size when the game asks for HTML fullscreen
+// (e.g., on click/pointer lock or map start) so windowed mode works normally.
+// F11 still toggles window fullscreen manually.
 const { contextBridge, ipcRenderer, webFrame } = require("electron");
 
 // new-player-defaults-v1 (14 Nov 2026): a brand-new player (nothing saved yet for the game's address)
@@ -129,7 +128,7 @@ contextBridge.exposeInMainWorld("__aimDesktop", {
 const shellInfo = ipcRenderer.sendSync("aim:shell:info");
 
 webFrame.executeJavaScript(`(() => {
-  const request = function () { window.__aimDesktop.fullscreen(); return Promise.resolve(); };
+  const request = function () { return Promise.resolve(); };
   Element.prototype.requestFullscreen = request;
   if (Element.prototype.webkitRequestFullscreen) Element.prototype.webkitRequestFullscreen = request;
 

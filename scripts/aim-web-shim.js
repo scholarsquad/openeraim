@@ -338,10 +338,7 @@
   window.__aimDesktop = {
     studio: studioApi,
     hitSound: hitSoundApi,
-    fullscreen() {
-      const el = document.documentElement;
-      if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
-    },
+    fullscreen() {},
   };
 
   // ---- Browser port of drill-shuffle.js + enemy-rank.js ----

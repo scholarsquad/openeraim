@@ -996,11 +996,8 @@ function createWindow(url) {
   return win;
 }
 
-// Game fullscreen requests (from preload.js) become window fullscreen; F11 leaves it.
-ipcMain.on("aim:fullscreen", (event) => {
-  const win = BrowserWindow.fromWebContents(event.sender);
-  if (win && !win.isFullScreen()) win.setFullScreen(true);
-});
+// Automatic game fullscreen requests are ignored so windowed mode stays windowed; F11 toggles fullscreen.
+ipcMain.on("aim:fullscreen", () => {});
 
 // exit-button-v1 (exit-button.js): only the trainer's own window may close the app.
 ipcMain.on("aim:app:quit", (event) => {
